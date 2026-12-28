@@ -1,0 +1,20 @@
+{
+  "task_id": "ORIG-B6-PERF-004",
+  "correctness_passed": 12,
+  "correctness_total": 12,
+  "performance_passed": 3,
+  "performance_total": 3,
+  "blocking_criteria": [],
+  "blocking_passed": true,
+  "dimension_scores": {
+    "code_quality": 25.0,
+    "test_quality": 20.0,
+    "modification_scope": 25.0,
+    "code_style": 25.0
+  },
+  "total_score": 95.0,
+  "raw_outputs": {
+    "correctness_tail": "............                                                             [100%]\n12 passed in 0.03s\n",
+    "performance_tail": "...                                                                      [100%]\n3 passed in 2.28s\n"
+  }
+}

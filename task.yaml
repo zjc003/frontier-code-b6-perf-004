@@ -1,0 +1,12 @@
+task_id: ORIG-B6-PERF-004
+title: Bounded-Memory Windowed Top-K Stream Index under Late Arrivals and Compaction
+category: Performance Optimization
+difficulty: expert
+format: harbor-compatible
+runtime: python-3.11-slim (Python >=3.10, pytest only; no network)
+entrypoint: src/stream_index.py
+grading:
+  correctness: pytest -q tests/test_correctness.py
+  performance: pytest -q tests/test_performance.py
+  full: pytest -q tests
+  rubric: python tests/grade.py

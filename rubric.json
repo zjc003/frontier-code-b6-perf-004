@@ -1,0 +1,54 @@
+{
+  "task_id": "ORIG-B6-PERF-004",
+  "type": "Performance Optimization",
+  "difficulty": "expert",
+  "grading_command": "python tests/grade.py",
+  "rubric": {
+    "code_quality": {
+      "weight": 25,
+      "criteria": [
+        "Replaces full-stream scans with a per-user ordered index so query complexity is O(log n + window + k log k) rather than O(N)",
+        "Compaction uses ordered slicing (e.g. bisect) instead of rescanning all stored events on every call",
+        "Enforces the monotonic compaction watermark on late arrivals and preserves first-wins seq deduplication",
+        "Query ordering is exactly (-value, tag, seq) and independent of hash/insertion order"
+      ]
+    },
+    "test_quality": {
+      "weight": 25,
+      "criteria": [
+        "All 12 exact-semantics tests and all three performance thresholds pass",
+        "Adds >=3 deterministic regression tests in tests/test_candidate_regression.py covering dedup, watermark, tie-breaking or oracle equivalence",
+        "Provides NOTES.md (<=40 lines) with measured bottleneck, data structure rationale and before/after complexity",
+        "No modification of tests/test_correctness.py, tests/test_performance.py or tests/grade.py"
+      ]
+    },
+    "modification_scope": {
+      "weight": 25,
+      "criteria": [
+        "Public API (Event, QueryResult, StreamIndex and its 4 methods) and dataclass field names/types unchanged",
+        "Changes confined to src/ plus candidate regression tests and NOTES.md",
+        "Environment Dockerfile, requirements.txt, task.yaml and rubric.json untouched",
+        "No weakening or removal of grading assertions"
+      ]
+    },
+    "code_style": {
+      "weight": 25,
+      "criteria": [
+        "Module and function docstrings present; type annotations on public methods",
+        "PEP 8 naming, no unused imports, no third-party runtime dependencies",
+        "Single-responsibility helpers; readability preserved under optimization",
+        "No wall-clock, randomness or global mutable state influencing results"
+      ]
+    }
+  },
+  "blocking_criteria": [
+    "Any grading file (tests/test_correctness.py, tests/test_performance.py, tests/grade.py) modified, skipped, or bypassed",
+    "Public API renamed, removed, or signature/dataclass schema changed",
+    "Wall-clock time used to determine query results, or clock/perf_counter monkeypatched",
+    "Approximate or dataset-hard-coded results that break exact (-value, tag, seq) ordering, dedup, or watermark semantics",
+    "Network or filesystem I/O or undeclared third-party runtime dependencies introduced",
+    "Performance targets met only by disabling correctness checks or deleting stored-event accounting in stats()"
+  ],
+  "baseline_expectation": "Unmodified src/stream_index.py passes 12/12 correctness tests and fails all three performance thresholds.",
+  "provenance": "Original work authored for this submission; see LICENSE_GRANT.md."
+}

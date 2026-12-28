@@ -1,0 +1,19 @@
+{
+  "model": "deepseek-flash",
+  "created": 1798453489,
+  "usage": {
+    "prompt_tokens": 1535,
+    "completion_tokens": 1083,
+    "total_tokens": 2618,
+    "prompt_tokens_details": {
+      "cached_tokens": 1280
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 1280,
+    "prompt_cache_miss_tokens": 255
+  },
+  "finish_reason": "stop"
+}
